@@ -18,6 +18,7 @@ python -m http.server 8000
 - `styles.css`: estilos e layout responsivo
 - `script.js`: menu mobile, animações e foto ampliada
 - `murilo-lobo.jpg`, `favicon.svg`: imagens
+- `og-image.jpg`: prévia exibida quando o link é compartilhado
 
 Ao alterar `styles.css` ou `script.js`, aumente o `?v=` correspondente no `index.html`, para o navegador não usar a versão antiga guardada em cache.
 
