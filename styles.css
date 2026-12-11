@@ -83,7 +83,6 @@ svg {
 /* Fundos de ponta a ponta, com o conteudo na largura original. */
 .about.section-shell,
 .studies.section-shell,
-.services.section-shell,
 .skills.section-shell {
   width: 100%;
   padding-inline: max(var(--pad), calc((100% - var(--page-width)) / 2));
@@ -685,51 +684,6 @@ html.photo-open {
   50% { transform: translateY(-0.55rem); }
 }
 
-.marquee {
-  overflow: hidden;
-  padding-block: 1.15rem;
-  border-block: 1px solid var(--ink);
-  background: var(--accent);
-}
-
-.marquee-track {
-  display: flex;
-  width: 100%;
-  max-width: var(--page-width);
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: clamp(0.8rem, 2vw, 2rem);
-  margin-inline: auto;
-  padding-inline: var(--pad);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.marquee-track span {
-  white-space: nowrap;
-}
-
-.marquee-track i {
-  font-style: normal;
-  animation: twinkle 2.8s ease-in-out infinite;
-}
-
-.marquee-track i:nth-of-type(even) {
-  animation-delay: 0.7s;
-}
-
-@keyframes twinkle {
-  50% {
-    transform: rotate(90deg) scale(0.7);
-    opacity: 0.55;
-  }
-}
-
 .section-index {
   color: var(--muted);
   font-family: var(--font-mono);
@@ -803,94 +757,6 @@ html.photo-open {
   font-size: 0.92rem;
 }
 
-.services {
-  border-top: 1px solid var(--line);
-}
-
-.service-list {
-  border-top: 1px solid var(--ink);
-}
-
-.service-item {
-  position: relative;
-  display: grid;
-  align-items: center;
-  padding: 2rem 0;
-  border-bottom: 1px solid var(--line);
-  grid-template-columns: 3rem 4.5rem minmax(260px, 1.4fr) minmax(220px, 0.7fr);
-  gap: 1.5rem;
-  transition: padding 300ms var(--ease), background 300ms ease;
-}
-
-.service-item::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 calc(var(--pad) * -0.5);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  background: var(--accent);
-  content: "";
-  transition: transform 350ms var(--ease);
-}
-
-.service-item:hover::before {
-  transform: scaleY(1);
-}
-
-.service-number {
-  align-self: start;
-  padding-top: 0.65rem;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-}
-
-.service-icon {
-  display: grid;
-  width: 3.35rem;
-  height: 3.35rem;
-  place-items: center;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  transition: transform 400ms var(--ease), background 300ms ease;
-}
-
-.service-item:hover .service-icon {
-  transform: rotate(12deg);
-  background: var(--ink);
-  color: var(--accent);
-}
-
-.service-item h3 {
-  margin: 0 0 0.3rem;
-  font-size: clamp(1.4rem, 2.3vw, 2rem);
-  letter-spacing: -0.045em;
-}
-
-.service-item p {
-  max-width: 520px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.service-item:hover p,
-.service-item:hover .service-number {
-  color: #46493f;
-}
-
-.service-item ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.service-item li,
 .project-tags span {
   padding: 0.35rem 0.55rem;
   border: 1px solid var(--line);
@@ -898,10 +764,6 @@ html.photo-open {
   font-family: var(--font-mono);
   font-size: 0.59rem;
   text-transform: uppercase;
-}
-
-.service-item:hover li {
-  border-color: rgba(17, 18, 15, 0.3);
 }
 
 .projects {
@@ -1708,14 +1570,6 @@ html.photo-open {
     margin-bottom: 1.2rem;
   }
 
-  .service-item {
-    grid-template-columns: 2.5rem 4rem 1fr;
-  }
-
-  .service-item ul {
-    grid-column: 3;
-  }
-
   .project-grid {
     grid-auto-flow: row;
   }
@@ -1872,23 +1726,6 @@ html.photo-open {
     gap: 1.5rem;
   }
 
-  .service-item {
-    align-items: start;
-    padding: 1.7rem 0;
-    grid-template-columns: 2rem 3.5rem 1fr;
-    gap: 0.75rem;
-  }
-
-  .service-icon {
-    width: 3rem;
-    height: 3rem;
-  }
-
-  .service-item ul {
-    grid-column: 2 / -1;
-    padding-top: 0.5rem;
-  }
-
   .project-preview {
     min-height: 340px;
   }
@@ -2041,8 +1878,7 @@ html.photo-open {
 
 /* SOBRE — textura e destaque */
 
-.about,
-.services {
+.about {
   background:
     radial-gradient(
       ellipse at top right,
